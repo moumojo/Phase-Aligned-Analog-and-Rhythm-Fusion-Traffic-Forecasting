@@ -14,7 +14,7 @@ pip install -r requirements.txt
 
 ## Data
 
-Download the processed traffic arrays separately and follow [data/README.md](data/README.md). Eight Stage 2 arrays are required for all-dataset experiments. Data, dependency installers, upstream GPT-2 weights, caches and optimizer snapshots are excluded.
+Download the processed traffic arrays separately from the [LLM-UTP data release](https://github.com/LLM-UTP/LLM-UTP). Place the eight Stage 2 arrays under `data/stage2/`, or point `PARF_DATA_ROOT` to their directory. The filenames are `bjfine-tuning.npy`, `shfine-tuning.npy`, `hzfine-tuning.npy`, `03fine-tuning.npy`, `04fine-tunning.npy`, `08fine-tuning.npy`, `bikefine-tuning.npy`, and `taxifine-tuning.npy`. Arrays have shape `[nodes, time, channels]`; channel 0 contains flow. Data, dependency installers, upstream GPT-2 weights, caches and optimizer snapshots are excluded.
 
 To reuse an existing data directory (PowerShell):
 

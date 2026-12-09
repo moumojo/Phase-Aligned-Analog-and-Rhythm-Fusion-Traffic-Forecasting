@@ -17,7 +17,7 @@ from data.dataset_registry import DATASET_REGISTRY  # noqa: E402
 from data.periodic import DATASETS, build_split_batches, load_series, pretest_scaling  # noqa: E402
 from data.raw_data_loader import load_stage2_raw_data  # noqa: E402
 from model.pat import PATLLM, PATModel  # noqa: E402
-from utils.source_metrics import Metrics, restore_source_predictions  # noqa: E402
+from utils.metrics import Metrics, restore_source_predictions  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 GPT2 = os.environ.get('PARF_GPT2', 'openai-community/gpt2')
