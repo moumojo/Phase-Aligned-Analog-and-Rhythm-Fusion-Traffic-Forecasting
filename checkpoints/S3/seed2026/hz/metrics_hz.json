@@ -1,0 +1,16 @@
+{
+  "dataset": "hz",
+  "MAE": 24.945950763763882,
+  "RMSE": 41.58571634190123,
+  "WMAPE": 0.1088058414845259,
+  "R2": 0.9247963106771675,
+  "test_start": 1334,
+  "test_windows": 304,
+  "val_MAE": 26.313381996109342,
+  "val_RMSE": 52.36865418026217,
+  "val_WMAPE": 0.12100988916354247,
+  "checkpoints": [
+    "checkpoints/S3/seed2026/hz/best_model.pth"
+  ],
+  "period": 66
+}

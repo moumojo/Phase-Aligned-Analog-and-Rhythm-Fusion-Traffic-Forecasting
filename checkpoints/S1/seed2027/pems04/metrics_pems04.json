@@ -1,0 +1,16 @@
+{
+  "dataset": "pems04",
+  "MAE": 16.457311185067873,
+  "RMSE": 27.00953070047107,
+  "WMAPE": 0.07459685942144256,
+  "R2": 0.9503325053857017,
+  "test_start": 15292,
+  "test_windows": 1696,
+  "val_MAE": 16.157107713591852,
+  "val_RMSE": 26.25437217277017,
+  "val_WMAPE": 0.07747244533520611,
+  "checkpoints": [
+    "checkpoints/S1/seed2027/pems04/best_model.pth"
+  ],
+  "period": 288
+}

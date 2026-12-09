@@ -1,0 +1,16 @@
+{
+  "dataset": "sh",
+  "MAE": 22.39686098998366,
+  "RMSE": 37.61763810973147,
+  "WMAPE": 0.11540391797726823,
+  "R2": 0.923469621122653,
+  "test_start": 4686,
+  "test_windows": 528,
+  "val_MAE": 21.678959704294105,
+  "val_RMSE": 37.545547702588195,
+  "val_WMAPE": 0.09716141031275233,
+  "checkpoints": [
+    "checkpoints/S1/seed2026/sh/best_model.pth"
+  ],
+  "period": 66
+}

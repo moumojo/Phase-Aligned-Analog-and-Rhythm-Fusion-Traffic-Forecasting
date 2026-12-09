@@ -1,0 +1,16 @@
+{
+  "dataset": "bike",
+  "MAE": 3.2013000330998573,
+  "RMSE": 6.326437997131095,
+  "WMAPE": 0.17851213248530037,
+  "R2": 0.940340891745548,
+  "test_start": 7884,
+  "test_windows": 864,
+  "val_MAE": 2.8320806322211842,
+  "val_RMSE": 5.428271096908459,
+  "val_WMAPE": 0.162878849332049,
+  "checkpoints": [
+    "checkpoints/S3/seed2026/bike/best_model.pth"
+  ],
+  "period": 64
+}

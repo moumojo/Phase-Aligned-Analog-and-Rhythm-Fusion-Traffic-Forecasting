@@ -1,0 +1,16 @@
+{
+  "dataset": "taxi",
+  "MAE": 13.799383109221452,
+  "RMSE": 26.153937985662047,
+  "WMAPE": 0.08768955426173271,
+  "R2": 0.9893296923798908,
+  "test_start": 7884,
+  "test_windows": 864,
+  "val_MAE": 13.283701632461428,
+  "val_RMSE": 24.551087512692916,
+  "val_WMAPE": 0.08481115881396499,
+  "checkpoints": [
+    "checkpoints/S1/seed2027/taxi/best_model.pth"
+  ],
+  "period": 64
+}

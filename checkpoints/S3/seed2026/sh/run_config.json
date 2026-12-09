@@ -1,0 +1,43 @@
+{
+  "stage": "pretrain",
+  "datasets": [
+    "sh"
+  ],
+  "periods": {
+    "sh": 66
+  },
+  "seed": 2026,
+  "split_protocol": "official_source",
+  "normalization": "full_array_global_minmax",
+  "batch_size": 16,
+  "partial_batch_policy": "drop_all_splits",
+  "train_windows": {
+    "sh": 3744
+  },
+  "val_windows": {
+    "sh": 448
+  },
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "epochs": 120,
+  "patience": 15,
+  "lr_patience": 5,
+  "aux_weight": 0.1,
+  "stage1_checkpoint": null,
+  "model": {
+    "num_days": 7,
+    "hidden": 128,
+    "routes": 16,
+    "layers": 2,
+    "prototypes": 32,
+    "harmonics": 8,
+    "dropout": 0.1,
+    "use_prototypes": true,
+    "use_analogs": true,
+    "use_transport": true,
+    "use_phase": true,
+    "neighbours": 0,
+    "llm": false,
+    "neighbour_read": "retrieve"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "num_days": 7,
+  "hidden": 128,
+  "routes": 16,
+  "layers": 2,
+  "prototypes": 32,
+  "harmonics": 8,
+  "dropout": 0.1,
+  "neighbours": 0,
+  "epochs": 120,
+  "patience": 15,
+  "lr": 0.001,
+  "finetune_lr": 0.0003,
+  "weight_decay": 0.0001,
+  "batch_size": 16
+}
