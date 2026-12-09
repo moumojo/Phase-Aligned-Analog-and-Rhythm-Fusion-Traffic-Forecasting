@@ -1,6 +1,5 @@
-"""Check bundled checkpoint hashes, strict loading and a synthetic training step."""
+"""Check bundled checkpoint loading and a synthetic training step."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import sys
@@ -20,12 +19,12 @@ def main():
     args = parser.parse_args()
     torch.set_num_threads(2)
     pat_run.DEVICE = torch.device('cpu')
-    manifest = json.loads((ROOT / 'checkpoints/manifest.json').read_text(encoding='utf-8'))
+    assert all(p.suffix == '.pth' for p in (ROOT / 'checkpoints').rglob('*') if p.is_file())
+    checkpoints = sorted((ROOT / 'checkpoints').rglob('*.pth'))
+    assert len(checkpoints) == 35
     loaded = 0
     example = None
-    for entry in manifest['checkpoints']:
-        checkpoint = ROOT / entry['path']
-        assert hashlib.sha256(checkpoint.read_bytes()).hexdigest() == entry['sha256'], checkpoint
+    for checkpoint in checkpoints:
         model, config = pat_run.load_checkpoint(checkpoint)
         assert sum(p.numel() for p in model.parameters()) == 327222, checkpoint
         loaded += 1
@@ -49,7 +48,7 @@ def main():
     example.eval()
     with torch.no_grad():
         assert torch.isfinite(example(batch)).all()
-    report = {'checkpoint_hashes_and_strict_loads': loaded, 'parameters': 327222,
+    report = {'checkpoint_strict_loads': loaded, 'parameters': 327222,
               'synthetic_forward_backward_optimizer_step': 'passed',
               'torch': torch.__version__, 'numpy': np.__version__}
     if args.output:

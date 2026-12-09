@@ -168,8 +168,16 @@ def train(args, stage, keys, save_dir, init_state=None):
 
 
 def load_checkpoint(checkpoint):
-    """Model rebuilt from the run_config.json next to the checkpoint."""
-    config = json.loads((Path(checkpoint).resolve().parent / 'run_config.json').read_text(encoding='utf-8'))
+    """Rebuild a bundled model or a newly trained model from its saved config."""
+    checkpoint = Path(checkpoint).resolve()
+    local_config = checkpoint.parent / 'run_config.json'
+    if local_config.is_file():
+        config = json.loads(local_config.read_text(encoding='utf-8'))
+    else:
+        # All supplied weights use the default compact PARF architecture.
+        defaults = inspect.signature(PATModel.__init__).parameters
+        config = {'model': {name: parameter.default for name, parameter in defaults.items()
+                            if name != 'self'}}
     model = build_model(config['model'])
     model.load_state_dict(torch.load(checkpoint, map_location=DEVICE))
     return model.eval(), config
@@ -219,13 +227,11 @@ def predict(key, checkpoints):
               'val_MAE': val['MAE'], 'val_RMSE': val['RMSE'], 'val_WMAPE': val['WMAPE'],
               'checkpoints': [str(c) for c in checkpoints], 'period': periods[key]}
     text = json.dumps(result, indent=2)
-    if len(checkpoints) == 1:
-        folder = Path(checkpoints[0]).resolve().parent
-        (folder / 'metrics.json').write_text(text, encoding='utf-8')
-        (folder / f'metrics_{key}.json').write_text(text, encoding='utf-8')  # a Stage 1 model may test several
-    else:
-        out = ROOT / 'save_model' / f'ensemble_{key}_{time.strftime("%Y-%m-%d-%H.%M.%S")}.json'
-        out.write_text(text, encoding='utf-8')
+    folder = ROOT / 'outputs' / 'evaluation'
+    folder.mkdir(parents=True, exist_ok=True)
+    prefix = 'ensemble' if len(checkpoints) > 1 else 'checkpoint'
+    out = folder / f'{prefix}_{key}_{time.strftime("%Y-%m-%d-%H.%M.%S")}.json'
+    out.write_text(text, encoding='utf-8')
     label = 'ensemble of %d' % len(checkpoints) if len(checkpoints) > 1 else ''
     print(f'{key}: MAE {test["MAE"]:.3f}  RMSE {test["RMSE"]:.3f}  WMAPE {test["WMAPE"] * 100:.3f}%  '
           f'R2 {test["R2"]:.4f}  | val MAE {val["MAE"]:.3f}  {label}', flush=True)
